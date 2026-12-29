@@ -1,0 +1,5 @@
+/dist/
+/ui/*.html
+/prism
+*.exe
+__pycache__/

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src @@CONNECT@@; @@FRAMES@@ base-uri 'none'; form-action 'none'">
+<title>Prism · 隐私暴露检测</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 40'><path fill='%239578ff' fill-rule='evenodd' d='M21 1 41 37H1ZM21 14 13 30H29Z'/></svg>">
+<style>@@STYLE@@</style>
+</head>
+<body>
+@@ICONS@@
+<header class="site"><div class="wrap bar">
+ <a class="brand" href="?" aria-label="Prism 首页">@@LOGO@@Prism</a>
+ <nav><a href="?" id="overview">@@layout-grid@@环境检测</a><a href="?platform=claude" id="analyze">@@layers@@平台视角</a></nav>
+ <div class="utilities">
+  <button id="compare" class="btn" aria-haspopup="dialog">@@map-pin@@地区检测</button>
+  <button id="mask" role="switch" aria-checked="true" title="隐藏主机名、网络地址、指纹摘要等标识">@@eye-off@@<span>隐私遮罩</span><i></i></button>
+  <div class="divider"></div>
+  <button id="help" class="tool" aria-label="使用说明" title="使用说明">@@circle-help@@</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="controls">
+  <div class="modes" aria-label="检测模式"><button id="desk">@@monitor@@桌面应用</button><button id="web">@@globe@@浏览器网页</button></div>
+  <div class="actions"><button id="export" class="btn">@@download@@导出报告</button><button id="scan" class="btn solid">@@refresh-cw@@重新检测</button></div>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <section id="home">
+  <div class="cards">
+   <article class="panel hero">
+    <div class="mesh"></div>
+    <div id="art" aria-hidden="true"></div>
+    <div class="headline"><h1>隐私暴露概览</h1><span class="status" id="status" role="status"></span></div>
+    <div class="metrics" id="metrics"></div>
+    <div class="stamp">@@clock-3@@<span id="stamp"></span></div>
+   </article>
+   <article class="panel internet">
+    @@MAP@@
+    <div class="headline"><div class="orb">@@globe@@</div><h2>公网环境</h2><span id="netstate"></span></div>
+    <div id="network"></div>
+   </article>
+  </div>
+  <div id="quick" hidden></div>
+  <div class="heading">
+   <div class="detail-title"><h2>检测详情 <small id="total"></small></h2><button id="raw" role="switch" aria-checked="false">显示技术细节</button></div>
+   <div class="filters">
+    <label class="search">@@search@@<input type="search" placeholder="搜索检测项" id="query" autocomplete="off" aria-label="搜索检测项"><kbd>/</kbd></label>
+    <label class="filter">@@list-filter@@<select id="filter" aria-label="按权限筛选">
+     <option value="all">全部权限</option><option value="r">直接可读</option><option value="a">需额外授权</option><option value="x">无法获取</option></select>@@chevron-down@@</label>
+   </div>
+  </div>
+  <div id="groups"></div>
+ </section>
+ <section id="platform" hidden></section>
+ <footer><span>@@shield-check@@检测结果仅保留在当前页面</span><button id="boundary">了解检测边界 @@arrow-up-right@@</button></footer>
+</main>
+<dialog id="comparison" aria-labelledby="check-title"></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialog-head"><h2 id="modalTitle"></h2><button class="tool" data-dismiss aria-label="关闭">@@x@@</button></div><div id="dialogBody"></div><div id="dialogButtons"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const otherOrigin="__OTHER_ORIGIN__";
+@@CODE@@
+</script>
+</body></html>

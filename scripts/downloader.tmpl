@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prism · 专属下载器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 68% 80% at 53% 0%,#261e40,transparent),#0c0d12;color:#f6f5fc;font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;color-scheme:dark}
+main{width:min(760px,92vw);margin:44px auto}
+header,article,.brand,button{display:flex;align-items:center}
+header{justify-content:space-between}
+.brand{font:700 25px Arial;letter-spacing:-.8px;gap:9px}
+.logo{width:37px}
+.badge{color:#66dbb5;font-size:13px}
+h1{margin:38px 0 6px;font-size:31px}
+h2{font-size:17px;margin:0 0 4px}
+p{color:#abb0c3;margin:0}
+section{display:grid;gap:12px;margin:26px 0}
+article{gap:18px;background:#171822;border:1px solid #302f40;border-radius:15px;padding:23px}
+article:first-child{background:linear-gradient(115deg,#201c31,#231d38);border-color:#4e406c}
+article div{flex:1}
+article p{font-size:13px}
+.icon{width:43px;height:43px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7;color:#b29aff;background:#a18aff1a;border-radius:12px;padding:10px;flex:none}
+button{cursor:pointer;justify-content:center;gap:8px;min-height:41px;color:#cfbeff;border:1px solid #4b3f66;background:#2b2542;border-radius:9px;font:inherit;font-size:14px;min-width:120px}
+button .icon{color:inherit;width:17px;height:17px;padding:0;background:none}
+article:first-child button{color:white;background:linear-gradient(115deg,#946fff,#7452ed);border:1px solid #a082ff}
+button:hover{filter:brightness(1.14)}
+button:disabled{opacity:.55;cursor:wait}
+aside{color:#9599ac;font-size:13px}
+#status{color:#b9a3ff;min-height:28px;font-size:14px}
+@media(max-width:610px){article{flex-wrap:wrap;gap:13px;padding:18px}button{width:100%}article div{min-width:calc(100% - 62px)}h1{font-size:25px}}
+</style>
+<script>
+const bundles=@@MANIFEST@@;
+document.addEventListener('DOMContentLoaded',()=>{
+ const status=document.getElementById('status');
+ if(!document.getElementById('complete'))return;
+ status.textContent='文件已内置，点击下载时会核对 SHA-256。';
+ for(const btn of document.querySelectorAll('button[data-key]')){
+  btn.disabled=false;
+  btn.onclick=async()=>{
+   const {file,hash,size}=bundles[btn.dataset.key];
+   btn.disabled=true;status.textContent='正在校验 '+file+' …';
+   try{
+    if(!globalThis.crypto?.subtle){status.textContent='当前浏览器无法校验。请用新版 Edge、Chrome 或 Firefox 打开本地 HTML。';return}
+    const raw=atob(document.getElementById('data-'+btn.dataset.key).textContent.trim());
+    const data=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+    const check=await crypto.subtle.digest('SHA-256',data);
+    const hex=Array.from(new Uint8Array(check),b=>b.toString(16).padStart(2,'0')).join('');
+    if(data.length!==size||hex!==hash)throw new Error('校验失败');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([data],{type:file.endsWith('.html')?'text/html;charset=utf-8':'application/zip'}));
+    link.download=file;document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    status.textContent='校验通过，已请求浏览器保存 '+file;
+   }catch{status.textContent='文件校验未通过。请检查 HTML 是否完整复制，或重新保存原始下载器。'}
+   finally{btn.disabled=false}
+  };
+ }
+});
+</script>
+</head>
+<body>
+@@ICONS@@
+<main>
+<header><div class="brand">@@LOGO@@Prism</div><span class="badge">●　离线下载器</span></header>
+<h1>隐私暴露检测工具</h1>
+<p>选择要保存的文件。下载器完全离线运行，不收集设备信息。</p>
+<section>@@ROWS@@</section>
+<div role="status" id="status">正在载入。如果一直停留在此处，请检查源码是否完整。</div>
+<aside>桌面程序未做商业代码签名，无需管理员权限。启动后请保留程序窗口，使用结束后关闭该窗口即可。校验用于检查复制是否完整，不代表发布者身份认证。</aside>
+</main>
+@@PAYLOAD@@
+<div hidden id="complete"></div>
+</body>
+</html>
